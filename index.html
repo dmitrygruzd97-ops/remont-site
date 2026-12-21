@@ -24,6 +24,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding-bottom: 72px;
     }
     a { color: inherit; text-decoration: none; }
     .container {
@@ -37,7 +38,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(15, 17, 21, 0.9);
+      background: rgba(15, 17, 21, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -56,8 +57,8 @@
     .logo span { color: var(--accent); }
     .nav-links {
       display: flex;
-      gap: 24px;
-      font-size: 0.95rem;
+      gap: 22px;
+      font-size: 0.93rem;
       color: var(--muted);
     }
     .nav-links a:hover { color: var(--text); }
@@ -72,6 +73,7 @@
       cursor: pointer;
       font-size: 0.95rem;
       transition: background 0.2s, transform 0.15s;
+      text-align: center;
     }
     .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .btn-outline {
@@ -83,7 +85,7 @@
 
     /* Hero */
     .hero {
-      padding: 96px 0 80px;
+      padding: 88px 0 76px;
       border-bottom: 1px solid var(--border);
       background: radial-gradient(circle at 80% 20%, rgba(212, 163, 115, 0.12), transparent 50%);
     }
@@ -97,27 +99,23 @@
       margin-bottom: 20px;
     }
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(2rem, 5vw, 3.3rem);
       line-height: 1.15;
       margin: 0 0 20px;
       max-width: 780px;
     }
     .hero p {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--muted);
       max-width: 620px;
       margin: 0 0 32px;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
     .hero-points {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
-      margin-top: 56px;
+      margin-top: 52px;
     }
     .point {
       background: var(--surface);
@@ -129,46 +127,147 @@
     .point span { font-size: 0.92rem; color: var(--muted); }
 
     /* Sections */
-    section { padding: 76px 0; border-bottom: 1px solid var(--border); }
-    .section-title {
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
-      margin: 0 0 12px;
-    }
-    .section-sub {
-      color: var(--muted);
-      margin: 0 0 40px;
-      max-width: 620px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 20px;
-    }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .section-title { font-size: clamp(1.55rem, 3vw, 2.25rem); margin: 0 0 10px; }
+    .section-sub { color: var(--muted); margin: 0 0 36px; max-width: 640px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
     }
-    .card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .card h3 { margin: 0 0 10px; font-size: 1.12rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
     .step-num {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--accent);
       letter-spacing: 0.08em;
       margin-bottom: 10px;
     }
 
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .about-photo {
+      height: 340px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #1f242e, #2b3242);
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+    }
+    .about-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+    .about-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Before / After slider */
+    .ba-wrap {
+      position: relative;
+      max-width: 820px;
+      height: 380px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+    }
+    .ba-after {
+      background: linear-gradient(135deg, #27323f, #3b4a5e);
+    }
+    .ba-before {
+      background: linear-gradient(135deg, #1d1a18, #322923);
+      clip-path: inset(0 50% 0 0);
+    }
+    .ba-badge {
+      position: absolute;
+      top: 16px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(15, 17, 21, 0.78);
+      border: 1px solid var(--border);
+    }
+    .ba-badge.left { left: 16px; }
+    .ba-badge.right { right: 16px; color: var(--accent); }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--accent);
+      pointer-events: none;
+    }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+    }
+
+    /* Smeta preview (no prices) */
+    .smeta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .smeta-table th, .smeta-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .smeta-table th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .smeta-sec td {
+      background: rgba(212, 163, 115, 0.08);
+      font-weight: 600;
+      color: var(--text);
+    }
+
     /* Portfolio placeholders */
     .portfolio-img {
-      height: 190px;
+      height: 185px;
       border-radius: 10px;
       background: linear-gradient(135deg, #1f242e, #2a3140);
       border: 1px dashed var(--border);
@@ -205,41 +304,63 @@
       align-items: center;
       gap: 12px;
     }
-    .faq-a {
-      display: none;
-      padding: 0 20px 18px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    .faq-a { display: none; padding: 0 20px 18px; color: var(--muted); font-size: 0.95rem; }
     .faq-item.open .faq-a { display: block; }
     .faq-item.open .faq-plus { transform: rotate(45deg); }
     .faq-plus { transition: transform 0.2s; color: var(--accent); font-size: 1.3rem; }
 
-    /* Lead form */
-    .form-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 32px;
-      align-items: start;
-    }
-    form {
+    /* Quiz */
+    .quiz-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
+      max-width: 760px;
     }
-    .form-row {
+    .quiz-progress {
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .quiz-bar {
+      height: 100%;
+      width: 25%;
+      background: var(--accent);
+      transition: width 0.25s;
+    }
+    .quiz-step { display: none; }
+    .quiz-step.active { display: block; }
+    .quiz-step h3 { margin: 0 0 16px; font-size: 1.2rem; }
+    .quiz-options {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
     }
-    label {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin: 12px 0 6px;
+    .quiz-opt {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
     }
-    input, select, textarea {
+    .quiz-opt:hover, .quiz-opt.selected {
+      border-color: var(--accent);
+      background: rgba(212, 163, 115, 0.1);
+    }
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+      gap: 12px;
+    }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin: 12px 0 6px; }
+    input, textarea {
       width: 100%;
       padding: 11px 12px;
       border-radius: 8px;
@@ -249,36 +370,57 @@
       font-size: 0.95rem;
       font-family: inherit;
     }
-    textarea { min-height: 84px; resize: vertical; }
-    .ok {
+    .status-msg {
       display: none;
       margin-top: 14px;
       padding: 12px;
       border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .status-msg.ok {
+      display: block;
       background: rgba(34, 197, 94, 0.12);
       border: 1px solid rgba(34, 197, 94, 0.35);
       color: #86efac;
-      font-size: 0.95rem;
     }
-    .ok.show { display: block; }
+    .status-msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
 
-    /* Footer */
-    footer {
-      padding: 36px 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .footer-inner {
+    /* Floating quick contact bar */
+    .quick-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
     }
+    .quick-btn {
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .quick-btn.tg { background: #229ED9; border-color: #229ED9; color: #fff; }
+    .quick-btn.call { background: var(--accent); border-color: var(--accent); color: #111; }
+
+    footer { padding: 36px 0; color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 
     @media (max-width: 820px) {
       .nav-links { display: none; }
-      .form-wrap, .form-row { grid-template-columns: 1fr; }
-      .hero { padding: 64px 0 56px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .ba-wrap { height: 280px; }
+      .quick-bar { left: 12px; right: 12px; bottom: 12px; justify-content: center; }
+      .quick-btn { flex: 1; text-align: center; padding: 11px 8px; }
     }
   </style>
 </head>
@@ -289,11 +431,12 @@
     <a href="#" class="logo">РЕМОНТ<span>.BY</span></a>
     <nav class="nav-links">
       <a href="#services">Услуги</a>
-      <a href="#process">Этапы</a>
-      <a href="#portfolio">Объекты</a>
+      <a href="#about">О себе</a>
+      <a href="#before-after">До / После</a>
+      <a href="#smeta">Смета</a>
       <a href="#faq">Вопросы</a>
     </nav>
-    <a href="#contact" class="btn">Обсудить проект</a>
+    <a href="#quiz" class="btn">Рассчитать смету</a>
   </div>
 </header>
 
@@ -303,8 +446,8 @@
     <h1>Ремонт квартир и домов под ключ с точной сметой до старта</h1>
     <p>Берём на себя замеры, расчёт сметы, закупку материалов, координацию мастеров и контроль качества. Вы утверждаете ключевые этапы и принимаете готовый результат.</p>
     <div class="hero-actions">
-      <a href="#contact" class="btn">Заказать расчёт сметы</a>
-      <a href="#process" class="btn btn-outline">Как мы работаем</a>
+      <a href="#quiz" class="btn">Пройти короткий квиз</a>
+      <a href="#smeta" class="btn btn-outline">Как выглядит смета</a>
     </div>
 
     <div class="hero-points">
@@ -314,7 +457,7 @@
       </div>
       <div class="point">
         <strong>Один ответственный</strong>
-        <span>Все вопросы по стройке, материалам и срокам вы решаете с одним человеком.</span>
+        <span>Все вопросы по стройке, материалам и срокам вы решаете напрямую со мной.</span>
       </div>
       <div class="point">
         <strong>Понятные сроки</strong>
@@ -345,32 +488,68 @@
   </div>
 </section>
 
-<section id="process">
-  <div class="container">
-    <h2 class="section-title">Как проходит работа</h2>
-    <p class="section-sub">Прозрачный порядок от первого звонка до передачи ключей.</p>
-    <div class="grid-4">
-      <div class="card">
-        <div class="step-num">01 / ОБМЕР</div>
-        <h3>Осмотр объекта</h3>
-        <p>Выезжаем на квартиру или дом, снимаем размеры, оцениваем состояние стен, пола и коммуникаций.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">02 / СМЕТА</div>
-        <h3>Расчёт и договор</h3>
-        <p>Составляем подробную смету по помещениям, согласовываем график работ и фиксируем условия в договоре.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">03 / РЕМОНТ</div>
-        <h3>Реализация</h3>
-        <p>Организуем закупку и доставку материалов, выполняем черновые и чистовые работы с поэтапным контролем.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">04 / СДАЧА</div>
-        <h3>Приёмка объекта</h3>
-        <p>Проводим финальную проверку всех узлов, убираем строительный мусор и передаём готовый объект.</p>
-      </div>
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-photo">Место под ваше фото<br>(можно заменить на реальный портрет)</div>
+    <div>
+      <h2 class="section-title">Кто отвечает за ваш ремонт</h2>
+      <p class="section-sub" style="margin-bottom: 16px;">Меня зовут Дмитрий. Я лично веду объекты от первого замера и составления сметы до финальной сдачи ключей.</p>
+      <p style="color: var(--muted); margin: 0;">Без посредников и «испорченного телефона»: вы общаетесь напрямую с человеком, который отвечает за результат, сроки и качество каждого этапа.</p>
+      <ul class="about-list">
+        <li>Лично составляю подробную смету по проекту и обмерам</li>
+        <li>Контролирую мастеров и технологию на каждом этапе</li>
+        <li>Беру на себя закупку и доставку черновых материалов</li>
+        <li>Отправляю фото- и видеоотчёты в Telegram</li>
+      </ul>
     </div>
+  </div>
+</section>
+
+<section id="before-after">
+  <div class="container">
+    <h2 class="section-title">До и После</h2>
+    <p class="section-sub">Потяните ползунок влево или вправо. Позже сюда можно подставить реальные фото ваших объектов.</p>
+    <div class="ba-wrap" id="ba-wrap">
+      <div class="ba-layer ba-after">
+        <span class="ba-badge right">ПОСЛЕ</span>
+        <h3 style="margin:0 0 6px;">Готовый интерьер</h3>
+        <p style="color:var(--muted); margin:0;">Здесь будет фото после завершения ремонта</p>
+      </div>
+      <div class="ba-layer ba-before" id="ba-before">
+        <span class="ba-badge left">ДО</span>
+        <h3 style="margin:0 0 6px;">Черновая отделка</h3>
+        <p style="color:var(--muted); margin:0;">Здесь будет фото объекта до начала работ</p>
+      </div>
+      <div class="ba-divider" id="ba-divider"></div>
+      <input type="range" min="5" max="95" value="50" class="ba-range" id="ba-range" aria-label="Сравнение до и после">
+    </div>
+  </div>
+</section>
+
+<section id="smeta">
+  <div class="container">
+    <h2 class="section-title">Как выглядит наша смета</h2>
+    <p class="section-sub">Никаких «примерно на глаз». Каждый вид работ разбит по помещениям с точными объёмами — вы заранее понимаете весь состав ремонта.</p>
+    <table class="smeta-table">
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>Наименование работ</th>
+          <th>Ед. изм.</th>
+          <th>Примечание</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="smeta-sec"><td colspan="4">Раздел: Штукатурные работы (Гостиная + коридор)</td></tr>
+        <tr><td>1</td><td>Грунтование стен перед оштукатуриванием</td><td>м²</td><td>По обмерочному плану</td></tr>
+        <tr><td>2</td><td>Штукатурка стен по маякам</td><td>м²</td><td>За вычетом проёмов</td></tr>
+        <tr><td>3</td><td>Выведение углов 90° под встроенную мебель</td><td>м.п.</td><td>Зоны шкафов и кухни</td></tr>
+        <tr class="smeta-sec"><td colspan="4">Раздел: Облицовка плиткой (Санузел)</td></tr>
+        <tr><td>1</td><td>Гидроизоляция мокрых зон + лента</td><td>м²</td><td>Пол и стены зоны душа</td></tr>
+        <tr><td>2</td><td>Укладка керамогранита на стены и пол</td><td>м²</td><td>По раскладке проекта</td></tr>
+        <tr><td>3</td><td>Запил наружных углов под 45° + эпоксидная фуга</td><td>м.п.</td><td>Все наружные углы</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -423,61 +602,64 @@
   </div>
 </section>
 
-<section id="contact">
-  <div class="container form-wrap">
-    <div>
-      <h2 class="section-title">Обсудим ваш объект</h2>
-      <p class="section-sub">Оставьте контакты и короткое описание — свяжемся, ответим на вопросы и договоримся об осмотре или расчёте сметы по проекту.</p>
-      <div class="card">
-        <h3>Контакты</h3>
-        <p>Телефон: <strong>+375 (XX) XXX-XX-XX</strong><br>
-           Telegram: <strong>@ваш_ник</strong><br>
-           Регион: Минск и Минский район</p>
+<section id="quiz">
+  <div class="container">
+    <h2 class="section-title">Рассчитать смету на ваш объект</h2>
+    <p class="section-sub">Ответьте на 4 коротких вопроса — заявка сразу придёт мне в Telegram, и я свяжусь с вами.</p>
+
+    <div class="quiz-box">
+      <div class="quiz-progress"><div class="quiz-bar" id="quiz-bar"></div></div>
+
+      <div class="quiz-step active" data-step="1">
+        <h3>1. Какой у вас объект?</h3>
+        <div class="quiz-options" data-field="object_type">
+          <button type="button" class="quiz-opt" data-val="Квартира (новостройка)">Квартира (новостройка)</button>
+          <button type="button" class="quiz-opt" data-val="Квартира (вторичка)">Квартира (вторичка)</button>
+          <button type="button" class="quiz-opt" data-val="Частный дом">Частный дом</button>
+          <button type="button" class="quiz-opt" data-val="Санузел / отдельная комната">Санузел / отдельная комната</button>
+        </div>
       </div>
+
+      <div class="quiz-step" data-step="2">
+        <h3>2. Есть ли дизайн-проект?</h3>
+        <div class="quiz-options" data-field="project">
+          <button type="button" class="quiz-opt" data-val="Да, проект готов">Да, проект готов</button>
+          <button type="button" class="quiz-opt" data-val="В процессе разработки">В процессе разработки</button>
+          <button type="button" class="quiz-opt" data-val="Нет, без проекта">Нет, без проекта</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="3">
+        <h3>3. Примерная площадь объекта?</h3>
+        <div class="quiz-options" data-field="area">
+          <button type="button" class="quiz-opt" data-val="До 45 м²">До 45 м²</button>
+          <button type="button" class="quiz-opt" data-val="45 – 75 м²">45 – 75 м²</button>
+          <button type="button" class="quiz-opt" data-val="75 – 110 м²">75 – 110 м²</button>
+          <button type="button" class="quiz-opt" data-val="Более 110 м²">Более 110 м²</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-step="4">
+        <h3>4. Куда с вами связаться?</h3>
+        <div class="quiz-options" data-field="channel" style="margin-bottom: 14px;">
+          <button type="button" class="quiz-opt selected" data-val="Telegram">Telegram</button>
+          <button type="button" class="quiz-opt" data-val="Viber">Viber</button>
+          <button type="button" class="quiz-opt" data-val="Позвонить">Позвонить</button>
+        </div>
+        <label for="q-name">Ваше имя</label>
+        <input type="text" id="q-name" placeholder="Как к вам обращаться">
+        <label for="q-phone">Телефон или @ник в Telegram *</label>
+        <input type="text" id="q-phone" placeholder="+375 ... или @username" required>
+        <label for="q-comment">Комментарий (необязательно)</label>
+        <textarea id="q-comment" rows="2" placeholder="Желаемые сроки старта или особые пожелания"></textarea>
+      </div>
+
+      <div class="quiz-nav">
+        <button type="button" class="btn btn-outline" id="quiz-prev" style="visibility:hidden;">Назад</button>
+        <button type="button" class="btn" id="quiz-next">Далее</button>
+      </div>
+      <div class="status-msg" id="quiz-status"></div>
     </div>
-
-    <form id="lead-form">
-      <div class="form-row">
-        <div>
-          <label for="area">Площадь, м²</label>
-          <input type="number" id="area" min="10" max="500" placeholder="Например, 65">
-        </div>
-        <div>
-          <label for="rooms">Тип объекта</label>
-          <select id="rooms">
-            <option value="1-комн.">1-комнатная квартира</option>
-            <option value="2-комн." selected>2-комнатная квартира</option>
-            <option value="3-комн.">3-комнатная квартира</option>
-            <option value="Дом">Частный дом</option>
-            <option value="Часть">Отдельное помещение</option>
-          </select>
-        </div>
-      </div>
-
-      <label for="project">Есть ли дизайн-проект?</label>
-      <select id="project">
-        <option value="Есть проект">Да, есть готовый проект</option>
-        <option value="В процессе">Проект в разработке</option>
-        <option value="Без проекта">Нет, нужен ремонт без проекта</option>
-      </select>
-
-      <label for="comment">Комментарий</label>
-      <textarea id="comment" placeholder="Новостройка или вторичка, желаемые сроки старта"></textarea>
-
-      <div class="form-row">
-        <div>
-          <label for="name">Ваше имя</label>
-          <input type="text" id="name" placeholder="Дмитрий">
-        </div>
-        <div>
-          <label for="phone">Телефон или Telegram *</label>
-          <input type="text" id="phone" required placeholder="+375 ... или @ник">
-        </div>
-      </div>
-
-      <button type="submit" class="btn" style="width:100%; margin-top:18px;">Отправить заявку</button>
-      <div class="ok" id="ok">Спасибо! Заявка принята, скоро свяжемся с вами.</div>
-    </form>
   </div>
 </section>
 
@@ -488,27 +670,118 @@
   </div>
 </footer>
 
+<!-- Плавающие кнопки быстрой связи (замените контакты на свои) -->
+<div class="quick-bar">
+  <a href="https://t.me/dgruzd_smeta_bot" target="_blank" class="quick-btn tg">Telegram</a>
+  <a href="viber://chat?number=%2B375000000000" class="quick-btn">Viber</a>
+  <a href="tel:+375000000000" class="quick-btn call">Позвонить</a>
+</div>
+
 <script>
+  // Before/After slider
+  const baRange = document.getElementById("ba-range");
+  const baBefore = document.getElementById("ba-before");
+  const baDivider = document.getElementById("ba-divider");
+  baRange.addEventListener("input", () => {
+    const v = baRange.value;
+    baBefore.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+    baDivider.style.left = `${v}%`;
+  });
+
+  // FAQ accordion
   document.querySelectorAll(".faq-q").forEach((btn) => {
     btn.addEventListener("click", () => {
       btn.parentElement.classList.toggle("open");
     });
   });
 
-  document.getElementById("lead-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const phone = document.getElementById("phone").value.trim();
-    if (!phone) return;
-    console.log("Новая заявка:", {
-      area: document.getElementById("area").value,
-      rooms: document.getElementById("rooms").value,
-      project: document.getElementById("project").value,
-      comment: document.getElementById("comment").value.trim(),
-      name: document.getElementById("name").value.trim(),
-      phone,
+  // Quiz logic + send lead to Render Telegram bot
+  const LEAD_ENDPOINT = "https://smeta-bot-9d1j.onrender.com/lead";
+  const answers = {
+    object_type: "",
+    project: "",
+    area: "",
+    channel: "Telegram",
+  };
+  let currentStep = 1;
+  const totalSteps = 4;
+
+  const steps = document.querySelectorAll(".quiz-step");
+  const bar = document.getElementById("quiz-bar");
+  const prevBtn = document.getElementById("quiz-prev");
+  const nextBtn = document.getElementById("quiz-next");
+  const statusEl = document.getElementById("quiz-status");
+
+  function renderStep() {
+    steps.forEach((s) => s.classList.toggle("active", Number(s.dataset.step) === currentStep));
+    bar.style.width = `${(currentStep / totalSteps) * 100}%`;
+    prevBtn.style.visibility = currentStep > 1 ? "visible" : "hidden";
+    nextBtn.textContent = currentStep === totalSteps ? "Отправить заявку" : "Далее";
+  }
+
+  document.querySelectorAll(".quiz-options").forEach((group) => {
+    const field = group.dataset.field;
+    group.querySelectorAll(".quiz-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        group.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        answers[field] = btn.dataset.val;
+        if (currentStep < totalSteps) {
+          currentStep++;
+          renderStep();
+        }
+      });
     });
-    document.getElementById("ok").classList.add("show");
-    e.target.reset();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentStep > 1) {
+      currentStep--;
+      renderStep();
+    }
+  });
+
+  nextBtn.addEventListener("click", async () => {
+    if (currentStep < totalSteps) {
+      currentStep++;
+      renderStep();
+      return;
+    }
+    const phone = document.getElementById("q-phone").value.trim();
+    if (!phone) {
+      statusEl.className = "status-msg err";
+      statusEl.textContent = "Укажите телефон или @ник в Telegram.";
+      return;
+    }
+    nextBtn.disabled = true;
+    nextBtn.textContent = "Отправка...";
+    statusEl.className = "status-msg";
+
+    const payload = {
+      ...answers,
+      name: document.getElementById("q-name").value.trim(),
+      phone,
+      comment: document.getElementById("q-comment").value.trim(),
+    };
+
+    try {
+      const resp = await fetch(LEAD_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      statusEl.className = "status-msg ok";
+      statusEl.textContent = "Спасибо! Заявка отправлена, скоро свяжусь с вами.";
+      document.getElementById("q-phone").value = "";
+      document.getElementById("q-comment").value = "";
+    } catch (e) {
+      statusEl.className = "status-msg err";
+      statusEl.textContent = "Не удалось отправить заявку. Напишите напрямую в Telegram по кнопке ниже.";
+    } finally {
+      nextBtn.disabled = false;
+      nextBtn.textContent = "Отправить заявку";
+    }
   });
 </script>
 
