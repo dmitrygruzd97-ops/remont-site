@@ -281,6 +281,46 @@
       padding: 12px;
     }
 
+    /* Portfolio filter */
+    .pf-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .pf-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .pf-btn.active, .pf-btn:hover { border-color: var(--accent); color: var(--text); }
+    .pf-item.hidden { display: none; }
+
+    /* Visit */
+    .visit-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-color: rgba(212, 163, 115, 0.4);
+    }
+    .visit-card > div { max-width: 680px; }
+
+    /* Video */
+    .video-ph {
+      aspect-ratio: 9 / 16;
+      max-height: 420px;
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, #1f242e, #2a3140);
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 16px;
+    }
+
     /* FAQ */
     .faq-list { display: grid; gap: 12px; max-width: 820px; }
     .faq-item {
@@ -601,22 +641,61 @@
   <div class="container">
     <h2 class="section-title">Примеры объектов</h2>
     <p class="section-sub">Раздел готов под ваши собственные фотографии выполненных работ.</p>
+    <div class="pf-filters">
+      <button type="button" class="pf-btn active" data-filter="all">Все</button>
+      <button type="button" class="pf-btn" data-filter="small">Квартиры до 70 м²</button>
+      <button type="button" class="pf-btn" data-filter="big">Квартиры 70+ м²</button>
+      <button type="button" class="pf-btn" data-filter="bath">Санузлы</button>
+      <button type="button" class="pf-btn" data-filter="house">Частные дома</button>
+    </div>
     <div class="grid-3">
-      <div class="card">
-        <div class="portfolio-img">Добавьте фото вашего объекта #1</div>
-        <h3>Квартира в новостройке</h3>
-        <p>Комплексный ремонт под ключ по дизайн-проекту.</p>
+      <div class="card pf-item" data-cat="small">
+        <div class="portfolio-img">Добавьте фото объекта</div>
+        <h3>ЖК (название)</h3>
+        <p>Площадь: __ м² · комплексный ремонт</p>
       </div>
-      <div class="card">
-        <div class="portfolio-img">Добавьте фото вашего объекта #2</div>
-        <h3>Санузел и ванная</h3>
-        <p>Керамогранит, скрытый монтаж сантехники, запил под 45°.</p>
+      <div class="card pf-item" data-cat="big">
+        <div class="portfolio-img">Добавьте фото объекта</div>
+        <h3>ЖК (название)</h3>
+        <p>Площадь: __ м² · ремонт по дизайн-проекту</p>
       </div>
-      <div class="card">
-        <div class="portfolio-img">Добавьте фото вашего объекта #3</div>
-        <h3>Частный дом</h3>
-        <p>Внутренняя отделка помещений под ключ.</p>
+      <div class="card pf-item" data-cat="bath">
+        <div class="portfolio-img">Добавьте фото объекта</div>
+        <h3>Санузел, ЖК (название)</h3>
+        <p>Площадь: __ м² · облицовка плиткой</p>
       </div>
+      <div class="card pf-item" data-cat="house">
+        <div class="portfolio-img">Добавьте фото объекта</div>
+        <h3>Частный дом (район)</h3>
+        <p>Площадь: __ м² · внутренняя отделка</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="container">
+    <div class="card visit-card">
+      <div>
+        <h2 class="section-title">Посмотрите объект вживую до договора</h2>
+        <p class="section-sub" style="margin-bottom:0;">Приезжайте на один из текущих объектов в Минске. Посмотрите качество штукатурки, плитки и электрики своими глазами и познакомьтесь со мной лично, прежде чем принимать решение.</p>
+      </div>
+      <a href="#quiz" class="btn">Договориться об экскурсии</a>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="container">
+    <h2 class="section-title">Видео со стройки</h2>
+    <p class="section-sub">Короткие ролики с объектов: процесс работ, узлы, готовые результаты.</p>
+    <div class="grid-3">
+      <div class="video-ph">Видео #1<br>(вставьте ролик или ссылку)</div>
+      <div class="video-ph">Видео #2<br>(вставьте ролик или ссылку)</div>
+      <div class="video-ph">Видео #3<br>(вставьте ролик или ссылку)</div>
+    </div>
+    <div style="margin-top:24px;">
+      <a href="#" class="btn btn-outline">Смотреть больше в Instagram / Telegram-канале</a>
     </div>
   </div>
 </section>
@@ -730,6 +809,18 @@
     const v = baRange.value;
     baBefore.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
     baDivider.style.left = `${v}%`;
+  });
+
+  // Portfolio filter
+  document.querySelectorAll(".pf-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pf-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".pf-item").forEach((item) => {
+        item.classList.toggle("hidden", f !== "all" && item.dataset.cat !== f);
+      });
+    });
   });
 
   // FAQ accordion
