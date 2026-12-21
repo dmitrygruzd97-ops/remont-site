@@ -267,18 +267,17 @@
 
     /* Portfolio placeholders */
     .portfolio-img {
-      height: 185px;
+      height: 210px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #1f242e, #2a3140);
-      border: 1px dashed var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+      background: #1f242e;
+      overflow: hidden;
       margin-bottom: 14px;
-      text-align: center;
-      padding: 12px;
+    }
+    .portfolio-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* Portfolio filter */
@@ -574,7 +573,9 @@
 
 <section id="about">
   <div class="container about-grid">
-    <div class="about-photo">Место под ваше фото<br>(можно заменить на реальный портрет)</div>
+    <div class="about-photo" style="padding:0; overflow:hidden; border-style:solid;">
+      <img src="images/loggia.jpg" alt="Отделка интерьера" style="width:100%; height:100%; object-fit:cover; display:block;">
+    </div>
     <div>
       <h2 class="section-title">Кто отвечает за ваш ремонт</h2>
       <p class="section-sub" style="margin-bottom: 16px;">Меня зовут Дмитрий. Я лично веду объекты от первого замера и составления сметы до финальной сдачи ключей.</p>
@@ -594,10 +595,9 @@
     <h2 class="section-title">До и После</h2>
     <p class="section-sub">Потяните ползунок влево или вправо. Позже сюда можно подставить реальные фото ваших объектов.</p>
     <div class="ba-wrap" id="ba-wrap">
-      <div class="ba-layer ba-after">
+      <div class="ba-layer ba-after" style="padding:0; background:#1f242e;">
+        <img src="images/kitchen.jpg" alt="После ремонта" style="width:100%; height:100%; object-fit:cover; display:block;">
         <span class="ba-badge right">ПОСЛЕ</span>
-        <h3 style="margin:0 0 6px;">Готовый интерьер</h3>
-        <p style="color:var(--muted); margin:0;">Здесь будет фото после завершения ремонта</p>
       </div>
       <div class="ba-layer ba-before" id="ba-before">
         <span class="ba-badge left">ДО</span>
@@ -650,24 +650,24 @@
     </div>
     <div class="grid-3">
       <div class="card pf-item" data-cat="small">
-        <div class="portfolio-img">Добавьте фото объекта</div>
-        <h3>ЖК (название)</h3>
-        <p>Площадь: __ м² · комплексный ремонт</p>
+        <div class="portfolio-img"><img src="images/kitchen.jpg" alt="Ремонт кухни-гостиной"></div>
+        <h3>Кухня-гостиная</h3>
+        <p>Комплексный ремонт под ключ</p>
       </div>
       <div class="card pf-item" data-cat="big">
-        <div class="portfolio-img">Добавьте фото объекта</div>
-        <h3>ЖК (название)</h3>
-        <p>Площадь: __ м² · ремонт по дизайн-проекту</p>
+        <div class="portfolio-img"><img src="images/bedroom.jpg" alt="Ремонт спальни"></div>
+        <h3>Спальня с подсветкой</h3>
+        <p>Ремонт по дизайн-проекту</p>
       </div>
       <div class="card pf-item" data-cat="bath">
-        <div class="portfolio-img">Добавьте фото объекта</div>
-        <h3>Санузел, ЖК (название)</h3>
-        <p>Площадь: __ м² · облицовка плиткой</p>
+        <div class="portfolio-img"><img src="images/bath.jpg" alt="Облицовка санузла"></div>
+        <h3>Санузел под ключ</h3>
+        <p>Керамогранит, скрытый душ, сантехника</p>
       </div>
       <div class="card pf-item" data-cat="house">
-        <div class="portfolio-img">Добавьте фото объекта</div>
-        <h3>Частный дом (район)</h3>
-        <p>Площадь: __ м² · внутренняя отделка</p>
+        <div class="portfolio-img"><img src="images/house.jpg" alt="Отделка частного дома"></div>
+        <h3>Частный дом</h3>
+        <p>Внутренняя отделка и трековое освещение</p>
       </div>
     </div>
   </div>
